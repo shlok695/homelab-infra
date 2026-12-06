@@ -10,18 +10,18 @@ terraform {
     bucket                      = "tf-state"
     key                         = "local/terraform.tfstate"
     region                      = "us-east-1"
-    use_lockfile                = true                                 # replaces dynamodb_table
-    endpoints                   = { s3 = "http://100.87.225.55:4566" } # dynamodb no longer needed
+    use_lockfile                = true # replaces dynamodb_table
     use_path_style              = true
-    access_key                  = "test"
-    secret_key                  = "test"
     skip_credentials_validation = true
     skip_requesting_account_id  = true
     skip_metadata_api_check     = true
   }
 }
 
-variable "endpoint" { default = "http://100.87.225.55:4566" }
+variable "endpoint" {
+  type        = string
+  description = "LocalStack endpoint"
+}
 
 provider "aws" {
   region                      = "us-east-1"
@@ -47,3 +47,10 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "hello" { bucket = "hello-homelab" }
+
+module "ipl" {
+  source = "../../modules/ipl"
+}
+
+output "ipl_sync_queue_url" { value = module.ipl.sync_queue_url }
+output "ipl_dlq_url" { value = module.ipl.dlq_url }

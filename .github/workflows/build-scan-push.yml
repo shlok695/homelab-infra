@@ -10,7 +10,7 @@ on:
     tag:
      description: "Image tag that was built"
      value: ${{ jobs.build.outputs.tag}}
-  
+
 jobs:
   build:
    runs-on: ubuntu-latest
@@ -44,4 +44,3 @@ jobs:
        password: ${{secrets.GITHUB_TOKEN}}
     - if: inputs.push
       run: docker push ${{inputs.image}}:${{github.sha}}
-     
