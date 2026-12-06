@@ -1,3 +1,13 @@
+terraform {
+  required_version = ">= 1.10"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
 resource "aws_sqs_queue" "sync_dlq" {
   name                      = "ipl-sync-dlq"
   message_retention_seconds = 1209600 #14 days
@@ -76,4 +86,3 @@ resource "aws_secretsmanager_secret" "rapidapi" { name = "ipl/rapidapi" }
 
 output "sync_queue_url" { value = aws_sqs_queue.sync.url }
 output "dlq_url" { value = aws_sqs_queue.sync_dlq.url }
-

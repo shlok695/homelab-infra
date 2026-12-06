@@ -3,7 +3,7 @@ services:
     image: localstack/localstack:2026.10.0
     container_name: localstack
     ports:
-      - "100.87.225.55:4566:4566"
+      - "${LOCALSTACK_BIND_IP}:4566:4566"
     environment:
       - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
       - SERVICES=s3,sqs,dynamodb,secretsmanager,events,scheduler,lambda,ses,stepfunctions,iam,sts

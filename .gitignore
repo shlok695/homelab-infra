@@ -1,3 +1,10 @@
 .env
 *.tfstate*
 .terraform/
+
+*.bak
+modules/**/.terraform.lock.hcl
+*.tfplan
+crash.log
+*.tfvars
+backend.hcl
