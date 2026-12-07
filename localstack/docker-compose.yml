@@ -9,6 +9,7 @@ services:
       - SERVICES=s3,sqs,dynamodb,secretsmanager,events,scheduler,lambda,ses,stepfunctions,iam,sts
       - PERSISTENCE=1
       - LAMBDA_DOCKER_NETWORK=homelab
+      - SNAPSHOT_SAVE_STRATEGY=SCHEDULED
     volumes:
       - /home/shlok/data/localstack:/var/lib/localstack
       - /var/run/docker.sock:/var/run/docker.sock
