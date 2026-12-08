@@ -50,10 +50,10 @@ resource "aws_iam_role_policy" "scheduler_send" {
 
 locals {
   sync_schedules = {
-    "weekday-1230-1430"     = "cron(30 12,14 ? * MON-FRI *)"
-    "weekend-0830-230-1430" = "cron(30 8,12,14 ? * SAT,SUN *)"
-    "weekend-0955"          = "cron(55 9 ? * SAT,SUN *)"
-    "daily-1600"            = "cron(0 16 ? * * *)" #weekdays and weekends
+    "weekday-1230-1430"      = "cron(30 12,14 ? * MON-FRI *)"
+    "weekend-0830-1230-1430" = "cron(30 8,12,14 ? * SAT,SUN *)"
+    "weekend-0955"           = "cron(55 9 ? * SAT,SUN *)"
+    "daily-1600"             = "cron(0 16 ? * * *)" #weekdays and weekends
   }
 }
 

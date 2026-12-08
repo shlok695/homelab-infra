@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars (gitignored). Terraform loads it automatically.
+endpoint = "http://<localstack-host>:4566"
