@@ -1,0 +1,3 @@
+endpoints  = { s3 = "http://<localstack-host>:4566" }
+access_key = "test"
+secret_key = "test"
