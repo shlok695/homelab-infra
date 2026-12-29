@@ -1,0 +1,16 @@
+[Unit]
+Description=Rebuild LocalStack resources from Terraform after boot (ADR 0001)
+Wants=network-online.target docker.service
+After=network-online.target docker.service tailscaled.service
+RequiresMountsFor=/home/shlok/homelab-infra
+
+[Service]
+Type=oneshot
+User=shlok
+ExecStart=/home/shlok/homelab-infra/scripts/localstack-apply.sh
+TimeoutStartSec=900
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
